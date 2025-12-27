@@ -19,6 +19,23 @@
 
 ## API基础配置
 
+### 主要文件位置
+
+> **AI 导航**: 所有API逻辑集中在以下文件
+
+| 类型 | 文件路径 | 说明 |
+|------|---------|------|
+| **接口定义** | `lib/api/Api.dart` | 50+ API方法，1815行代码，所有接口逻辑集中在此 |
+| **网络配置** | `lib/api/ApiUtils.dart` | HTTP客户端封装、拦截器、Token管理 |
+| **数据模型** | `lib/api/model/` | 90+ 数据模型，分为18个子文件夹 |
+| **响应封装** | `lib/api/ApiResponse.dart` | 统一响应数据结构 |
+| **JSON工具** | `lib/api/JsonParseUtil.dart` | JSON解析辅助工具 |
+
+**重要**:
+- 所有业务API调用都在 `Api.dart` 中定义
+- 不是分散在各个业务模块的文件中
+- 修改API逻辑时，直接定位到 `lib/api/Api.dart:1-1815`
+
 ### 服务器地址
 
 ```dart
